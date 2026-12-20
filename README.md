@@ -1,37 +1,58 @@
-# عشر تركات في لارافيل — قبل وبعد
+# لارافيل بالمصري — كود الأمثلة
 
-كود الأمثلة اللي في الفيديو، كل تركة في مجلد لوحدها: ملف `before.php` فيه الطريقة الشائعة، وملف
-`after.php` فيه الطريقة الأحسن، وكل ملف فيه تعليقات بالعربي بتقول إيه المشكلة وإيه اللي اتحسّن.
+كود الأمثلة اللي في الفيديوهات، كل فيديو في فولدر لوحده، وكل إعداد في فولدر جواه:
+`before.php` فيه الطريقة الشائعة، و`after.php` فيه الطريقة الأحسن، وكل ملف فيه تعليقات بالعربي
+بتقول إيه المشكلة وإيه اللي اتحسّن.
 
-القناة: [youtube.com/@laravelbelmasry](https://youtube.com/@laravelbelmasry)
+القناة: youtube.com/@laravelbelmasry
 
-## التركات
+| الفيديو | العنوان | الفولدر |
+|---|---|---|
+| 1 | 10 تركات في لارافيل بتوفر عليك ساعات في الشغل | [video-01](video-01) |
+| 2 | شغلك بيضيع في الـ Queue ومش واخد بالك: 7 إعدادات في لارافيل | [video-02](video-02) |
+
+## الفيديو الأول: 10 تركات
 
 | # | التركة | المجلد | المشكلة اللي بتحلها |
 |---|---|---|---|
-| 1 | `withCount` | [`01-with-count`](01-with-count) | استعلام لكل صف عشان تعرف عدد العلاقة |
-| 2 | `whereRelation` | [`02-where-relation`](02-where-relation) | فلترة في PHP بعد ما حمّلت الجدول كله |
-| 3 | `select` | [`03-select-columns`](03-select-columns) | `select *` بيجيب أعمدة مش محتاجها |
-| 4 | `updateOrCreate` | [`04-update-or-create`](04-update-or-create) | سؤال ثم كتابة، وسباق بين طلبين |
-| 5 | `chunkById` | [`05-chunk-by-id`](05-chunk-by-id) | `all()` على جدول كبير = الذاكرة تخلص |
-| 6 | `preventLazyLoading` | [`06-prevent-lazy-loading`](06-prevent-lazy-loading) | N+1 بيعدّي بصمت لحد ما الموقع يبطّأ |
-| 7 | `FormRequest` | [`07-form-request`](07-form-request) | تحقق مكرر جوه الكنترولر |
-| 8 | `apiResource` + Resource | [`08-api-resource`](08-api-resource) | الـ API بيرجّع أعمدة داخلية مش المفروض تتشوف |
-| 9 | `Cache::remember` | [`09-cache-remember`](09-cache-remember) | نفس الاستعلامات في كل فتحة صفحة |
-| 10 | `transaction` + `lockForUpdate` | [`10-transaction-lock`](10-transaction-lock) | فلوس بتتخصم مرتين أو بتضيع |
+| 1 | `withCount` | `video-01/01-with-count` | استعلام لكل صف عشان تعرف عدد العلاقة |
+| 2 | `whereRelation` | `video-01/02-where-relation` | فلترة في PHP بعد ما حمّلت الجدول كله |
+| 3 | `select` | `video-01/03-select-columns` | `select *` بيجيب أعمدة مش محتاجها |
+| 4 | `updateOrCreate` | `video-01/04-update-or-create` | سؤال ثم كتابة، وسباق بين طلبين |
+| 5 | `chunkById` | `video-01/05-chunk-by-id` | `all()` على جدول كبير = الذاكرة تخلص |
+| 6 | `preventLazyLoading` | `video-01/06-prevent-lazy-loading` | N+1 بيعدّي بصمت لحد ما الموقع يبطّأ |
+| 7 | `FormRequest` | `video-01/07-form-request` | تحقق مكرر جوه الكنترولر |
+| 8 | `apiResource` + Resource | `video-01/08-api-resource` | الـ API بيرجّع أعمدة داخلية مش المفروض تتشوف |
+| 9 | `Cache::remember` | `video-01/09-cache-remember` | نفس الاستعلامات في كل فتحة صفحة |
+| 10 | `transaction` + `lockForUpdate` | `video-01/10-transaction-lock` | فلوس بتتخصم مرتين أو بتضيع |
+
+## الفيديو التاني: 7 إعدادات في الـ Queue
+
+| # | الإعداد | المجلد | المشكلة اللي بيحلها |
+|---|---|---|---|
+| 1 | `tries` + `backoff` | `video-02/01-tries-backoff` | الجوب بيحاول مرة واحدة، فأي فشل مؤقت بيضيع الشغل |
+| 2 | `timeout` + `failOnTimeout` | `video-02/02-timeout` | الووركر بيقتل الجوب في النص وبيعيده من الأول |
+| 3 | `failed()` | `video-02/03-failed-method` | الجوب بيفشل ومحدش بيعرف غير جدول `failed_jobs` |
+| 4 | `ShouldBeUnique` | `video-02/04-should-be-unique` | نفس الجوب بيتطلق مرتين: إيميلين وفاتورتين |
+| 5 | `WithoutOverlapping` | `video-02/05-without-overlapping` | جوبين بيعدلوا نفس البيانات في نفس اللحظة |
+| 6 | `Bus::batch` | `video-02/06-batch-import` | استيراد كبير من غير متابعة ولا نسبة تقدم |
+| 7 | `reload` بعد الديبلوي | `video-02/07-reload-after-deploy` | الووركرز شغالين بالكود القديم بعد كل ديبلوي |
 
 ## إزاي تستخدم الأمثلة
 
-الأمثلة مكتوبة على موديلات عامة (`Course`, `Student`, `Exam`, `Attendance`, `Payment`) عشان تبان
-الفكرة. انقل الفكرة لمشروعك، مش الكود حرفيًا: أسماء الجداول والعلاقات عندك مختلفة.
+الأمثلة مكتوبة على موديلات عامة (`Course`، `Student`، `Order`، `Import`) عشان تبان الفكرة.
+انقل الفكرة لمشروعك، مش الكود حرفيًا: أسماء الجداول والعلاقات عندك مختلفة.
 
 `composer.json` موجود للتوضيح بس (إصدار PHP ولارافيل). المجلد مش مشروع كامل تشغّله، هو أمثلة.
 
 ## ملاحظات سريعة
 
-- التركة 6: `Model::preventLazyLoading(! app()->isProduction());` تتحط في `AppServiceProvider::boot()`.
-- التركة 9: أي كاش لازم يكون ليه مفتاح واضح ومدة، وتنساه (`Cache::forget`) لما البيانات تتغير.
-- التركة 10: `lockForUpdate` محتاج `DB::transaction` حواليه، وإلا القفل يروح مع نهاية الاستعلام.
+- الفيديو الأول، التركة 6: `Model::preventLazyLoading(! app()->isProduction());` تتحط في `AppServiceProvider::boot()`.
+- الفيديو الأول، التركة 9: أي كاش لازم يكون ليه مفتاح واضح ومدة، وتنساه (`Cache::forget`) لما البيانات تتغير.
+- الفيديو الأول، التركة 10: `lockForUpdate` محتاج `DB::transaction` حواليه، وإلا القفل يروح مع نهاية الاستعلام.
+- الفيديو التاني، الإعداد 2: وقت الووركر (`--timeout`) لازم يكون أكبر من وقت الجوب، وإلا الووركر هو اللي هيقتل العملية.
+- الفيديو التاني، الإعداد 4: `ShouldBeUnique` محتاج كاش بيدعم atomic locks، ومش بيطبق على الجوبات اللي جوه batch.
+- الفيديو التاني، الإعداد 6: محتاج `php artisan make:queue-batches-table`، والجوب جوه الـ batch لازم ياخد `Batchable`.
 
 ## الرخصة
 
