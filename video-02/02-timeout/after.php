@@ -8,13 +8,10 @@ class ImportProducts implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    /** @var int */
     public $timeout = 600;
 
-    /** @var bool */
     public $failOnTimeout = true;
 
-    /** @var int */
     public $tries = 1;
 
     public function __construct(public string $path) {}

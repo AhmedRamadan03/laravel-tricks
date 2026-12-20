@@ -21,8 +21,5 @@ class SyncTenantData implements ShouldQueue
         ];
     }
 
-    public function handle(TenantSync $sync): void
-    {
-        $sync->run($this->tenantId);
-    }
+    // ... handle() زي قبل
 }

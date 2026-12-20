@@ -10,13 +10,7 @@ class SendInvoiceEmail implements ShouldQueue
 
     public $tries = 5;
 
-    public function __construct(public Order $order) {}
-
-    public function handle(): void
-    {
-        Mail::to($this->order->customer->email)
-            ->send(new InvoiceMail($this->order));
-    }
+    // ... handle() زي قبل
 
     public function failed(?Throwable $e): void
     {
