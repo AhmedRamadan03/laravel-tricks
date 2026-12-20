@@ -2,20 +2,7 @@
 
 // بعد: خمس محاولات بفواصل متزايدة (بالثواني): 10، 60، 300، 900.
 // فشل الشبكة مؤقت؟ لارافيل هيعيد لوحده بدل ما الإيميل يضيع.
-//
-// على لارافيل 13 ممكن بدل الخصائص:
-// #[Tries(5)] #[Backoff(10, 60, 300, 900)] فوق الكلاس (Illuminate\Queue\Attributes).
-
-namespace App\Jobs;
-
-use App\Mail\InvoiceMail;
-use App\Models\Order;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Mail;
+// على لارافيل 13 ممكن بدل الخصائص: #[Tries(5)] #[Backoff(10, 60, 300, 900)]
 
 class SendInvoiceEmail implements ShouldQueue
 {

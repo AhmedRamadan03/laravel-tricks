@@ -1,19 +1,8 @@
 <?php
 
 // بعد: وقت صريح للجوب، وفشل صريح لما يعدي الوقت بدل ما يعيد من الأول.
-//
-// مهم: وقت الووركر (--timeout) لازم يكون أكبر من وقت الجوب،
-// وإلا الووركر هو اللي هيقتل العملية قبل ما الجوب يعرف إنه خلص.
-// مثال: php artisan queue:work --timeout=660
-
-namespace App\Jobs;
-
-use App\Services\ProductImporter;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
+// وقت الووركر (--timeout) لازم يكون أكبر من وقت الجوب، وإلا هو اللي هيقتله:
+// php artisan queue:work --timeout=660
 
 class ImportProducts implements ShouldQueue
 {
