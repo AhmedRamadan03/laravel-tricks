@@ -103,7 +103,7 @@ SCENES = [
     },
     {
         "id": "s12", "kind": "list",
-        "kicker": "الحلقتين 18 و19",
+        "kicker": "آخر حلقتين",
         "headline": "تبني، وبعدها نراجع سوا",
         "items": [
             {"num": "1", "label": "الأطباء والخدمات", "eng": "doctors · services"},

@@ -14,6 +14,7 @@ Run:
 import argparse
 import json
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -55,6 +56,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--wav-dir", default=str(HERE / "wav"))
     ap.add_argument("--scenes", nargs="*", default=None, help="scene ids, in shots.json order by default")
+    ap.add_argument("--jobs", type=int, default=1, help="encode this many scenes at once (output is identical)")
     args = ap.parse_args()
 
     shots = json.loads((HERE / "shots.json").read_text())
@@ -64,16 +66,23 @@ def main():
     seg_dir.mkdir(exist_ok=True)
     out_dir.mkdir(exist_ok=True)
 
-    order, total = [], 0.0
+    todo = []
     for i, shot in enumerate(shots, 1):
         if args.scenes and shot["id"] not in args.scenes:
             continue
         wav = wav_dir / f"scene-{i:02d}.wav"
         if not wav.exists():
             raise SystemExit(f"missing voice file: {wav}")
-        d = dur(wav) + LEAD + TAIL
-        out = seg_dir / f'{shot["id"]}.mp4'
-        segment(shot, wav, d, out)
+        todo.append((shot, wav, dur(wav) + LEAD + TAIL, seg_dir / f'{shot["id"]}.mp4'))
+
+    def run(item):
+        segment(*item)
+
+    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        list(pool.map(run, todo))
+
+    order, total = [], 0.0
+    for shot, wav, d, out in todo:
         order.append(out)
         total += d
         print(f'{shot["id"]:5s} {wav.name} audio={d - LEAD - TAIL:6.2f}s scene={d:6.2f}s')
