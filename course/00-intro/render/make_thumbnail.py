@@ -50,7 +50,7 @@ php artisan reload</div>
   <div class="line1"><div class="circle">20</div><div class="t1">حلقة</div></div>
   <div class="t2">لارافيل 13</div>
 </div>
-<div class="panel"><span class="chip">composer create-project</span><span class="claim">من الصفر لآخر ديبلوي</span></div>
+<div class="panel"><span class="chip">composer create-project</span><span class="claim">من الصفر للنشر</span></div>
 <div class="brand"><span class="mark">L.</span><span class="bname">لارافيل بالمصري</span></div>
 <div class="handle">@laravelbelmasry</div>
 </div></body></html>"""
