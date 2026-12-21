@@ -1,10 +1,10 @@
 {
     "name": "ahmedramadan03/laravel-tricks",
-    "description": "عشر تركات في لارافيل، كل واحدة بمثال قبل وبعد",
+    "description": "أمثلة وكود قناة لارافيل بالمصري: تركات لارافيل، وكورس لارافيل 13 كامل",
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": "^8.1",
-        "laravel/framework": "^10.0|^11.0"
+        "php": "^8.3",
+        "laravel/framework": "^13.0"
     }
 }
