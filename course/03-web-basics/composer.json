@@ -1,6 +1,6 @@
 {
     "name": "ahmed/laravel-course-03",
-    "description": "الحلقة 03: الويب من الأول — HTTP و SQL و Composer",
+    "description": "الحلقة 03: الويب من الأول، HTTP وSQL وComposer",
     "type": "project",
     "require": {
         "php": ">=8.3",
