@@ -4,3 +4,9 @@
 .env.*
 !.env.example
 storage/*.key
+course/*/render/ffmpeg2pass-0.log*
+course/*/render/out/
+course/*/render/segments/
+course/*/render/stills/
+course/*/render/html/
+course/*/render/wav/

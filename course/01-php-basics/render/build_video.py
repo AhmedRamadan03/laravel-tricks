@@ -35,6 +35,13 @@ def dur(path):
 
 def segment(shot, wav, d, out):
     still = HERE / "stills" / f'{shot["id"]}.png'
+    # resume: keep a segment that is newer than both its still and its voice file,
+    # and that still parses (a killed run leaves a truncated mp4 behind)
+    if out.exists() and out.stat().st_mtime >= max(still.stat().st_mtime, wav.stat().st_mtime):
+        ok = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                             "-of", "csv=p=0", str(out)], capture_output=True, text=True)
+        if ok.returncode == 0 and ok.stdout.strip():
+            return
     fade_out = max(0.0, d - 0.32)
     vf = (
         "scale=2112:1188,"
