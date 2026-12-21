@@ -2,21 +2,21 @@
 
 use Illuminate\Support\Facades\Route;
 
-// الترحيب الافتراضي اللي بييجي مع لارافيل
+// The welcome page that ships with Laravel.
 Route::get('/', function () {
     return view('welcome');
 });
 
-// أول route في مشروع التسكات: بيرجع لينك اسمه /tasks
+// Our first route: /tasks returns the task list.
 Route::get('/tasks', function () {
     return [
-        ['id' => 1, 'title' => 'أراجع كود الحلقة', 'done' => true],
-        ['id' => 2, 'title' => 'أكتب تسكات الأسبوع', 'done' => false],
-        ['id' => 3, 'title' => 'أرتب الديسك', 'done' => false],
+        ['id' => 1, 'title' => 'Review the episode code', 'done' => true],
+        ['id' => 2, 'title' => 'Write the tasks for this week', 'done' => false],
+        ['id' => 3, 'title' => 'Tidy up the desk', 'done' => false],
     ];
 });
 
-// route بياخد متغير من المسار
+// A route that takes a value from the path.
 Route::get('/tasks/{id}', function (int $id) {
-    return ['id' => $id, 'title' => "التسك رقم {$id}"];
+    return ['id' => $id, 'title' => "Task {$id}"];
 })->whereNumber('id');

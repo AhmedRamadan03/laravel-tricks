@@ -1,0 +1,12 @@
+QA report - 00-intro
+video: /tmp/lt/course/00-intro/render/out/video.mp4 (195.00s)
+
+[PASS] 1 jitter: max |shift| = 0.000 px (limit 0.3)
+[PASS] 2 margins: content text >= 40 px from every edge (branding strip excluded)
+[PASS] 3 duration: actual 195.00s vs expected 194.78s (audio 176.52 + 0.83x22), diff +0.22s
+[PASS] 4 audio: -14.3 LUFS (target -14 +/-0.5), true peak -1.3 dBFS (< -1), silences >1.5s: 0
+[PASS] 5 code: 0 files ran, 0 comment assertions matched
+[PASS] 6 sync: vo lines 22 vs scenes 22; segment durations all match audio+0.83
+[PASS] 7 visual: 3 frames in /tmp/lt/course/00-intro/render/qa-frames (needs a human look)
+
+RESULT: PASS - upload allowed

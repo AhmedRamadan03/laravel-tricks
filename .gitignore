@@ -11,3 +11,6 @@ course/*/render/stills/
 course/*/render/html/
 course/*/render/wav/
 course/*/vendor/
+course/*/render/qa-frames/
+course/*/render/segments_old/
+course/*/render/segments_zoom/
