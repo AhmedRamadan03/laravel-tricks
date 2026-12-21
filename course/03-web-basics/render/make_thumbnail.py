@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thumbnail 1280x720 for episode 02 (OOP in PHP): rendered at 1920x1080 then downscaled.
+"""Thumbnail 1280x720 for episode 03 (الويب من الأول): rendered at 1920x1080 then downscaled.
 
 Run:  python3 make_thumbnail.py   ->  thumbnail.jpg next to this file
 """
@@ -41,37 +41,31 @@ body{font-family:'CairoX',sans-serif;background:#07090C}
 .handle{position:absolute;left:560px;bottom:78px;font-family:'MonoX',monospace;font-size:34px;color:#6B7789;direction:ltr}
 </style></head><body><div class="stage">
 <div class="grid"></div>
-<div class="blurcode">final class Task
-{
-    public function __construct(
-        public readonly int $id,
-        public readonly string $title,
-        public readonly Status $status = Status::Todo,
-    ) {
-    }
+<div class="blurcode">GET /tasks?done=1 HTTP/1.1
+Host: example.com
+Accept: application/json
+Cookie: session=abc123
 
-    public function isDone(): bool
-    {
-        return $this->status === Status::Done;
-    }
-}
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 42
 
-interface TaskRepository
-{
-    public function all(): array;
-}
+$stmt = $pdo->prepare(
+    'SELECT * FROM tasks WHERE done = ?'
+);
+$stmt->execute([1]);
 
-final class TaskReport
-{
-    public function __construct(private TaskRepository $repository)
-    {
-    }
-}</div>
+SELECT users.name, tasks.title
+FROM tasks
+JOIN users ON users.id = tasks.user_id
+WHERE tasks.done = 1;
+
+composer require psr/log</div>
 <div class="hero">
-  <div class="line1"><div class="circle">02</div><div class="t1">حلقة</div></div>
-  <div class="t2">OOP في PHP</div>
+  <div class="line1"><div class="circle">03</div><div class="t1">حلقة</div></div>
+  <div class="t2">الويب من الأول</div>
 </div>
-<div class="panel"><span class="chip">class Task</span><span class="claim">اللي لارافيل مبني عليه</span></div>
+<div class="panel"><span class="chip">GET /tasks</span><span class="claim">HTTP · SQL · Composer</span></div>
 <div class="brand"><span class="mark">L.</span><span class="bname">لارافيل بالمصري</span></div>
 <div class="handle">@laravelbelmasry</div>
 </div></body></html>"""
