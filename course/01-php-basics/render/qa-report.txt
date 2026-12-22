@@ -1,12 +1,12 @@
 QA report - 01-php-basics
-video: /tmp/lt/course/01-php-basics/render/out/video.mp4 (917.03s)
+video: /tmp/lt/course/01-php-basics/render/out/video.mp4 (936.87s)
 
 [PASS] 1 jitter: max |shift| = 0.000 px (limit 0.3)
 [PASS] 2 margins: content text >= 40 px from every edge (branding strip excluded)
-[PASS] 3 duration: actual 917.03s vs expected 916.69s (audio 864.40 + 0.83x63), diff +0.34s
-[PASS] 4 audio: -14.2 LUFS (target -14 +/-0.5), true peak -1.1 dBFS (< -1), silences >1.5s: 0
+[PASS] 3 duration: actual 936.87s vs expected 936.46s (audio 881.68 + 0.83x66), diff +0.41s
+[PASS] 4 audio: -14.2 LUFS (target -14 +/-0.5), true peak -1.2 dBFS (< -1), silences >1.5s: 0
 [PASS] 5 code: 23 files ran, 14 comment assertions matched
-[PASS] 6 sync: vo lines 63 vs scenes 63; segment durations all match audio+0.83
+[PASS] 6 sync: vo lines 66 vs scenes 66; segment durations all match audio+0.83
 [PASS] 7 visual: 7 frames in /tmp/lt/course/01-php-basics/render/qa-frames (needs a human look)
 
 RESULT: PASS - upload allowed

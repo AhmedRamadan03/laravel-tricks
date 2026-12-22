@@ -1,12 +1,12 @@
 QA report - 02-oop
-video: /tmp/lt/course/02-oop/render/out/video.mp4 (768.37s)
+video: /tmp/lt/course/02-oop/render/out/video.mp4 (792.50s)
 
 [PASS] 1 jitter: max |shift| = 0.000 px (limit 0.3)
 [PASS] 2 margins: content text >= 40 px from every edge (branding strip excluded)
-[PASS] 3 duration: actual 768.37s vs expected 767.97s (audio 725.64 + 0.83x51), diff +0.40s
-[PASS] 4 audio: -14.3 LUFS (target -14 +/-0.5), true peak -1.1 dBFS (< -1), silences >1.5s: 0
+[PASS] 3 duration: actual 792.50s vs expected 792.14s (audio 747.32 + 0.83x54), diff +0.36s
+[PASS] 4 audio: -14.3 LUFS (target -14 +/-0.5), true peak -1.2 dBFS (< -1), silences >1.5s: 0
 [PASS] 5 code: 19 files ran, 0 comment assertions matched
-[PASS] 6 sync: vo lines 51 vs scenes 51; segment durations all match audio+0.83
+[PASS] 6 sync: vo lines 54 vs scenes 54; segment durations all match audio+0.83
 [PASS] 7 visual: 7 frames in /tmp/lt/course/02-oop/render/qa-frames (needs a human look)
 
 RESULT: PASS - upload allowed
